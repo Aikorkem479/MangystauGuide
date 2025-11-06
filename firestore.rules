@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Правила для коллекции users
+    match /users/{userId} {
+      // Пользователь может читать только свой собственный документ
+      allow read: if request.auth != null && request.auth.uid == userId;
+      
+      // Пользователь может создавать свой документ при регистрации
+      allow create: if request.auth != null 
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasAll(['firstName', 'lastName', 'email'])
+        && request.resource.data.firstName is string
+        && request.resource.data.lastName is string
+        && request.resource.data.email is string
+        && request.resource.data.email == request.auth.token.email;
+      
+      // Пользователь может обновлять только свой документ
+      allow update: if request.auth != null 
+        && request.auth.uid == userId
+        && request.resource.data.email == request.auth.token.email;
+      
+      // Пользователь может удалять только свой документ
+      allow delete: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Правила для коллекции help_desk_messages
+    match /help_desk_messages/{messageId} {
+      // Пользователи могут создавать свои сообщения
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.keys().hasAll(['userId', 'userName', 'userEmail', 'message', 'createdAt'])
+        && request.resource.data.userId is string
+        && request.resource.data.userName is string
+        && request.resource.data.userEmail is string
+        && request.resource.data.message is string;
+      
+      // Только админы могут читать все сообщения
+      allow read: if request.auth != null 
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+      
+      // Только админы могут обновлять сообщения (отмечать как прочитанные, добавлять ответы)
+      allow update: if request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+      
+      // Только админы могут удалять сообщения
+      allow delete: if request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
+    // Запрещаем доступ ко всем остальным коллекциям по умолчанию
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
