@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_core/firebase_core.dart';
 import '../../services/auth_service.dart';
 import '../../theme/app_theme.dart';
 import '../../models/help_desk_message.dart';
@@ -17,6 +19,8 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
   final AuthService _authService = AuthService();
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   bool _isLoading = false;
+  String? _lastError;
+  String? _lastSuccess;
 
   @override
   void dispose() {
@@ -25,18 +29,28 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
   }
 
   Future<void> _sendMessage() async {
+    debugPrint('🔵 ========== НАЧАЛО ОТПРАВКИ СООБЩЕНИЯ ==========');
+    debugPrint('🔵 Текст сообщения: "${_messageController.text.trim()}"');
+    
     if (_messageController.text.trim().isEmpty) {
+      debugPrint('🔴 Сообщение пустое, выход');
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Хабарламаны енгізіңіз')),
       );
       return;
     }
 
+    debugPrint('🔵 Проверка авторизации...');
+    debugPrint('🔵 isAuthenticated: ${_authService.isAuthenticated}');
+    debugPrint('🔵 currentUser: ${_authService.currentUser?.uid}');
+    
     if (!_authService.isAuthenticated) {
+      debugPrint('🔴 Пользователь не авторизован');
       _showAuthRequiredDialog();
       return;
     }
 
+    debugPrint('🔵 Установка состояния загрузки...');
     setState(() {
       _isLoading = true;
     });
@@ -47,14 +61,14 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
         throw Exception('Пользователь не авторизован');
       }
 
-      print('Пользователь авторизован: ${user.uid}');
-      print('Email пользователя: ${user.email}');
+      debugPrint('Пользователь авторизован: ${user.uid}');
+      debugPrint('Email пользователя: ${user.email}');
 
       final userName = await _authService.getUserName() ?? user.email?.split('@').first ?? 'Пайдаланушы';
       final userEmail = user.email ?? '';
 
-      print('Имя пользователя: $userName');
-      print('Email: $userEmail');
+      debugPrint('Имя пользователя: $userName');
+      debugPrint('Email: $userEmail');
 
       final message = HelpDeskMessage(
         id: '', // Будет создан автоматически Firestore
@@ -67,10 +81,10 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
       );
 
       final messageData = message.toFirestore();
-      print('Отправка сообщения в Firestore:');
-      print('Коллекция: help_desk_messages');
-      print('Данные: $messageData');
-      print('Ключи данных: ${messageData.keys.toList()}');
+      debugPrint('Отправка сообщения в Firestore:');
+      debugPrint('Коллекция: help_desk_messages');
+      debugPrint('Данные: $messageData');
+      debugPrint('Ключи данных: ${messageData.keys.toList()}');
 
       // Проверяем, что все обязательные поля присутствуют
       final requiredFields = ['userId', 'userName', 'userEmail', 'message', 'createdAt'];
@@ -79,30 +93,120 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
         throw Exception('Отсутствуют обязательные поля: $missingFields');
       }
 
-      print('Попытка сохранения в Firestore...');
+      debugPrint('Попытка сохранения в Firestore...');
+      debugPrint('Текущий пользователь UID: ${user.uid}');
+      debugPrint('userId в данных: ${messageData['userId']}');
+      debugPrint('Совпадают ли UID: ${user.uid == messageData['userId']}');
+      
+      // Проверяем подключение к Firebase
+      try {
+        await _firestore.enableNetwork();
+        debugPrint('Сеть Firebase активна');
+      } catch (e) {
+        debugPrint('Предупреждение при проверке сети: $e');
+      }
+      
+      debugPrint('🔵 ========== СОХРАНЕНИЕ В FIRESTORE ==========');
+      debugPrint('🔵 Коллекция: help_desk_messages');
+      debugPrint('🔵 Данные для сохранения:');
+      messageData.forEach((key, value) {
+        debugPrint('🔵   $key: $value (${value.runtimeType})');
+      });
+      
+      // Явная проверка перед сохранением
+      debugPrint('🔵 Вызов Firestore.add()...');
       final docRef = await _firestore.collection('help_desk_messages').add(messageData);
       
-      print('✅ Сообщение успешно сохранено с ID: ${docRef.id}');
+      debugPrint('✅ ========== УСПЕХ! ==========');
+      debugPrint('✅ Сообщение успешно сохранено!');
+      debugPrint('✅ Document ID: ${docRef.id}');
+      debugPrint('✅ Путь: help_desk_messages/${docRef.id}');
+      
+      // Проверяем, что документ действительно создан
+      final verifyDoc = await docRef.get();
+      debugPrint('✅ Проверка документа: существует = ${verifyDoc.exists}');
+      if (verifyDoc.exists) {
+        debugPrint('✅ Данные документа: ${verifyDoc.data()}');
+      }
 
       if (mounted) {
+        setState(() {
+          _lastSuccess = 'Сообщение отправлено! ID: ${docRef.id}';
+          _lastError = null;
+        });
         _messageController.clear();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Хабарлама сәтті жіберілді! ID: ${docRef.id}'),
             backgroundColor: Colors.green,
-            duration: const Duration(seconds: 3),
+            duration: const Duration(seconds: 5),
           ),
         );
       }
     } catch (e, stackTrace) {
-      print('Ошибка при отправке сообщения: $e');
-      print('Stack trace: $stackTrace');
+      debugPrint('❌ ========== ОШИБКА! ==========');
+      debugPrint('❌ Тип ошибки: ${e.runtimeType}');
+      debugPrint('❌ Ошибка: $e');
+      debugPrint('❌ Stack trace: $stackTrace');
+      
+      String errorMessage = 'Қате орын алды';
+      
+      // Детальная обработка ошибок Firebase
+      if (e is FirebaseException) {
+        debugPrint('Firebase Exception Code: ${e.code}');
+        debugPrint('Firebase Exception Message: ${e.message}');
+        
+        switch (e.code) {
+          case 'permission-denied':
+            errorMessage = 'Доступ запрещен. Проверьте правила Firestore или авторизацию.';
+            break;
+          case 'unavailable':
+            errorMessage = 'Firebase недоступен. Проверьте интернет соединение.';
+            break;
+          case 'unauthenticated':
+            errorMessage = 'Вы не авторизованы. Пожалуйста, войдите в систему.';
+            break;
+          case 'invalid-argument':
+            errorMessage = 'Неверные данные сообщения.';
+            break;
+          default:
+            errorMessage = 'Firebase ошибка: ${e.message ?? e.code}';
+        }
+      } else if (e.toString().contains('permission')) {
+        errorMessage = 'Нет прав на запись. Проверьте правила Firestore.';
+      }
+      
       if (mounted) {
+        setState(() {
+          _lastError = '$errorMessage\n\nКод: ${e is FirebaseException ? e.code : 'N/A'}\nДетали: $e';
+          _lastSuccess = null;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Қате орын алды: ${e.toString()}'),
+            content: Text(errorMessage),
             backgroundColor: Colors.red,
-            duration: const Duration(seconds: 5),
+            duration: const Duration(seconds: 10),
+            action: SnackBarAction(
+              label: 'Детали',
+              textColor: Colors.white,
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: const Text('Детали ошибки'),
+                    content: SingleChildScrollView(
+                      child: Text('$e\n\n$stackTrace'),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('OK'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
         );
       }
@@ -151,6 +255,10 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
 
   @override
   Widget build(BuildContext context) {
+    debugPrint('🔵 HelpDeskScreen build() вызван');
+    debugPrint('🔵 isAuthenticated: ${_authService.isAuthenticated}');
+    debugPrint('🔵 _isLoading: $_isLoading');
+    
     return Scaffold(
       appBar: AppBar(
         title: const Text('Қолдау қызметі'),
@@ -229,7 +337,15 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: _isLoading ? null : _sendMessage,
+                onPressed: _isLoading 
+                    ? null 
+                    : () {
+                        debugPrint('🔵 ========== КНОПКА НАЖАТА! ==========');
+                        debugPrint('🔵 _isLoading: $_isLoading');
+                        debugPrint('🔵 isAuthenticated: ${_authService.isAuthenticated}');
+                        debugPrint('🔵 Текст в контроллере: "${_messageController.text}"');
+                        _sendMessage();
+                      },
                 icon: _isLoading
                     ? const SizedBox(
                         width: 20,
@@ -265,6 +381,64 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
                     );
                   },
                   child: const Text('Хабарлама жіберу үшін кіру қажет'),
+                ),
+              ),
+            ],
+            // Визуальная индикация ошибок и успеха
+            if (_lastError != null) ...[
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.red.shade50,
+                  border: Border.all(color: Colors.red.shade300),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.error, color: Colors.red),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'Ошибка отправки:',
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.red,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _lastError!,
+                      style: const TextStyle(color: Colors.red, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            if (_lastSuccess != null) ...[
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.green.shade50,
+                  border: Border.all(color: Colors.green.shade300),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.check_circle, color: Colors.green),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _lastSuccess!,
+                        style: const TextStyle(color: Colors.green, fontSize: 12),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

@@ -29,6 +29,8 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   final AuthService _authService = AuthService();
   String? _userName;
   bool _isAdmin = false;
+  final PageController _carouselController = PageController();
+  int _currentCarouselIndex = 0;
 
   @override
   void initState() {
@@ -45,6 +47,21 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     );
     _animationController.forward();
     _loadUserData();
+    _startCarouselAutoPlay();
+  }
+
+  void _startCarouselAutoPlay() {
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted && _carouselController.hasClients) {
+        final nextIndex = (_currentCarouselIndex + 1) % 3;
+        _carouselController.animateToPage(
+          nextIndex,
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeInOut,
+        );
+        _startCarouselAutoPlay();
+      }
+    });
   }
 
   Future<void> _loadUserData() async {
@@ -77,6 +94,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
   @override
   void dispose() {
     _animationController.dispose();
+    _carouselController.dispose();
     super.dispose();
   }
 
@@ -162,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           ],
                         ),
                         const SizedBox(height: 32),
-                        _buildSearchBar(),
+                        _buildPromoCarousel(),
                         const SizedBox(height: 32),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -238,29 +256,164 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
     );
   }
 
-  Widget _buildSearchBar() {
+  Widget _buildPromoCarousel() {
+    final promos = [
+      {
+        'title': 'Жазғы арнайы ұсыныс',
+        'subtitle': 'Барлық қонақ үйлерде 20% жеңілдік',
+        'icon': Icons.hotel,
+        'color': Colors.blue,
+        'gradient': [Colors.blue[400]!, Colors.blue[600]!],
+      },
+      {
+        'title': 'Экскурсиялар',
+        'subtitle': 'Маңғыстау облысының ең танымал орындары',
+        'icon': Icons.explore,
+        'color': Colors.orange,
+        'gradient': [Colors.orange[400]!, Colors.orange[600]!],
+      },
+      {
+        'title': 'Жаңа маршруттар',
+        'subtitle': 'Қызықты саяхаттар мен тәжірибелер',
+        'icon': Icons.route,
+        'color': Colors.green,
+        'gradient': [Colors.green[400]!, Colors.green[600]!],
+      },
+    ];
+
+    return Column(
+      children: [
+        SizedBox(
+          height: 160,
+          child: PageView.builder(
+            controller: _carouselController,
+            onPageChanged: (index) {
+              setState(() {
+                _currentCarouselIndex = index;
+              });
+            },
+            itemCount: promos.length,
+            itemBuilder: (context, index) {
+              final promo = promos[index];
+              return _buildPromoCard(
+                title: promo['title'] as String,
+                subtitle: promo['subtitle'] as String,
+                icon: promo['icon'] as IconData,
+                gradient: promo['gradient'] as List<Color>,
+                index: index,
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            promos.length,
+            (index) => Container(
+              width: 8,
+              height: 8,
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: _currentCarouselIndex == index
+                    ? AppTheme.primaryColor
+                    : Colors.grey[300],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPromoCard({
+    required String title,
+    required String subtitle,
+    required IconData icon,
+    required List<Color> gradient,
+    required int index,
+  }) {
     return Container(
+      margin: const EdgeInsets.only(right: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: gradient,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
+            color: gradient[0].withOpacity(0.3),
+            blurRadius: 15,
+            offset: const Offset(0, 5),
           ),
         ],
       ),
-      child: TextField(
-        decoration: InputDecoration(
-          hintText: 'Орын іздеу...',
-          prefixIcon: const Icon(Icons.search, color: AppTheme.textSecondary),
-          suffixIcon: IconButton(
-            icon: const Icon(Icons.tune, color: AppTheme.textSecondary),
-            onPressed: () {},
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SearchScreen(),
+              ),
+            );
+          },
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.2),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    icon,
+                    color: Colors.white,
+                    size: 32,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        subtitle,
+                        style: TextStyle(
+                          color: Colors.white.withOpacity(0.9),
+                          fontSize: 13,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
+                ),
+                Icon(
+                  Icons.arrow_forward_ios,
+                  color: Colors.white.withOpacity(0.8),
+                  size: 20,
+                ),
+              ],
+            ),
           ),
-          border: InputBorder.none,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         ),
       ),
     );

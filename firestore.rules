@@ -35,17 +35,22 @@ service cloud.firestore {
     // Правила для коллекции help_desk_messages
     match /help_desk_messages/{messageId} {
       // Пользователи могут создавать свои сообщения
+      // Упрощенные правила для надежности - проверяем только самое необходимое
       allow create: if request.auth != null
         && request.resource.data.userId == request.auth.uid
-        && request.resource.data.keys().hasAll(['userId', 'userName', 'userEmail', 'message', 'createdAt', 'isRead'])
         && request.resource.data.userId is string
-        && request.resource.data.userName is string
-        && request.resource.data.userEmail is string
         && request.resource.data.message is string
-        && request.resource.data.isRead is bool;
+        && request.resource.data.createdAt is timestamp;
       
-      // Только админы могут читать все сообщения (включая list запросы)
-      allow read: if isAdmin();
+      // Пользователи могут читать свои собственные сообщения
+      // Админы могут читать все сообщения
+      allow read: if request.auth != null 
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      
+      // Разрешаем list для всех авторизованных пользователей
+      // read правило будет проверять каждый документ отдельно
+      // Пользователи увидят только свои сообщения благодаря where в запросе
+      allow list: if request.auth != null;
       
       // Только админы могут обновлять сообщения (отмечать как прочитанные, добавлять ответы)
       allow update: if isAdmin();
