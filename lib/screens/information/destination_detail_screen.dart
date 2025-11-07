@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../models/destination.dart';
 import '../map/map_screen.dart';
 
@@ -202,25 +201,6 @@ class DestinationDetailScreen extends StatelessWidget {
                       icon: const Icon(Icons.map),
                       label: const Text('Картада көру'),
                       style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: () async {
-                        final url = Uri.parse(
-                          'https://www.google.com/maps/search/?api=1&query=${destination.latitude},${destination.longitude}',
-                        );
-                        if (await canLaunchUrl(url)) {
-                          await launchUrl(url, mode: LaunchMode.externalApplication);
-                        }
-                      },
-                      icon: const Icon(Icons.navigation),
-                      label: const Text('Навигация'),
-                      style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 16),
                       ),
                     ),

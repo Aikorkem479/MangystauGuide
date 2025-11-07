@@ -42,9 +42,19 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
     });
 
     try {
-      final user = _authService.currentUser!;
+      final user = _authService.currentUser;
+      if (user == null) {
+        throw Exception('Пользователь не авторизован');
+      }
+
+      print('Пользователь авторизован: ${user.uid}');
+      print('Email пользователя: ${user.email}');
+
       final userName = await _authService.getUserName() ?? user.email?.split('@').first ?? 'Пайдаланушы';
       final userEmail = user.email ?? '';
+
+      print('Имя пользователя: $userName');
+      print('Email: $userEmail');
 
       final message = HelpDeskMessage(
         id: '', // Будет создан автоматически Firestore
@@ -56,23 +66,43 @@ class _HelpDeskScreenState extends State<HelpDeskScreen> {
         isRead: false,
       );
 
-      await _firestore.collection('help_desk_messages').add(message.toFirestore());
+      final messageData = message.toFirestore();
+      print('Отправка сообщения в Firestore:');
+      print('Коллекция: help_desk_messages');
+      print('Данные: $messageData');
+      print('Ключи данных: ${messageData.keys.toList()}');
+
+      // Проверяем, что все обязательные поля присутствуют
+      final requiredFields = ['userId', 'userName', 'userEmail', 'message', 'createdAt'];
+      final missingFields = requiredFields.where((field) => !messageData.containsKey(field)).toList();
+      if (missingFields.isNotEmpty) {
+        throw Exception('Отсутствуют обязательные поля: $missingFields');
+      }
+
+      print('Попытка сохранения в Firestore...');
+      final docRef = await _firestore.collection('help_desk_messages').add(messageData);
+      
+      print('✅ Сообщение успешно сохранено с ID: ${docRef.id}');
 
       if (mounted) {
         _messageController.clear();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Хабарлама сәтті жіберілді! Біз сізбен жақын арада байланысамыз.'),
+          SnackBar(
+            content: Text('Хабарлама сәтті жіберілді! ID: ${docRef.id}'),
             backgroundColor: Colors.green,
+            duration: const Duration(seconds: 3),
           ),
         );
       }
-    } catch (e) {
+    } catch (e, stackTrace) {
+      print('Ошибка при отправке сообщения: $e');
+      print('Stack trace: $stackTrace');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Қате орын алды: ${e.toString()}'),
             backgroundColor: Colors.red,
+            duration: const Duration(seconds: 5),
           ),
         );
       }

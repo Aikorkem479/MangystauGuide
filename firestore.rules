@@ -1,6 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    
+    // Функция для проверки, является ли пользователь администратором
+    function isAdmin() {
+      return request.auth != null 
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+    
     // Правила для коллекции users
     match /users/{userId} {
       // Пользователь может читать только свой собственный документ
@@ -29,26 +37,21 @@ service cloud.firestore {
       // Пользователи могут создавать свои сообщения
       allow create: if request.auth != null
         && request.resource.data.userId == request.auth.uid
-        && request.resource.data.keys().hasAll(['userId', 'userName', 'userEmail', 'message', 'createdAt'])
+        && request.resource.data.keys().hasAll(['userId', 'userName', 'userEmail', 'message', 'createdAt', 'isRead'])
         && request.resource.data.userId is string
         && request.resource.data.userName is string
         && request.resource.data.userEmail is string
-        && request.resource.data.message is string;
+        && request.resource.data.message is string
+        && request.resource.data.isRead is bool;
       
-      // Только админы могут читать все сообщения
-      allow read: if request.auth != null 
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+      // Только админы могут читать все сообщения (включая list запросы)
+      allow read: if isAdmin();
       
       // Только админы могут обновлять сообщения (отмечать как прочитанные, добавлять ответы)
-      allow update: if request.auth != null
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+      allow update: if isAdmin();
       
       // Только админы могут удалять сообщения
-      allow delete: if request.auth != null
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+      allow delete: if isAdmin();
     }
     
     // Запрещаем доступ ко всем остальным коллекциям по умолчанию

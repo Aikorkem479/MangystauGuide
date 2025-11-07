@@ -14,6 +14,7 @@ import '../marketing/marketing_screen.dart';
 import '../information/destinations_screen.dart';
 import '../auth/auth_screen.dart';
 import '../admin/admin_messages_screen.dart';
+import '../profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -149,7 +150,9 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                                     Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                        builder: (context) => const AuthScreen(),
+                                        builder: (context) => _authService.isAuthenticated
+                                            ? const ProfileScreen()
+                                            : const AuthScreen(),
                                       ),
                                     );
                                   },
@@ -165,7 +168,7 @@ class _HomeScreenState extends State<HomeScreen> with SingleTickerProviderStateM
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text(
-                              'Популярлы орындар',
+                              'Танымал орындар',
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w600,
