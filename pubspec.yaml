@@ -112,19 +112,10 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 # Конфигурация для генерации иконок приложения
-# Иконки уже применены из папки icon_assets
-# flutter_launcher_icons:
-#   android: true
-#   ios: true
-#   image_path: "image.jpg"
-#   min_sdk_android: 21
-#   web:
-#     generate: true
-#     image_path: "image.jpg"
-#   windows:
-#     generate: true
-#     image_path: "image.jpg"
-#     icon_size: 48
-#   macos:
-#     generate: true
-#     image_path: "image.jpg"
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "icon_assets/appstore.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "icon_assets/appstore.png"
