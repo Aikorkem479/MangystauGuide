@@ -3,6 +3,7 @@ import '../../widgets/navigation_option_card.dart';
 import '../../data/mangystau_destinations.dart';
 import '../map/map_screen.dart';
 import 'route_planning_screen.dart';
+import 'ar_navigation_screen.dart';
 
 class NavigationScreen extends StatelessWidget {
   const NavigationScreen({super.key});
@@ -45,6 +46,23 @@ class NavigationScreen extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (context) => MapScreen(
+                    destinations: destinations,
+                  ),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          NavigationOptionCard(
+            title: 'AR Навигация',
+            description: 'Камера арқылы достопримечательностерді көру',
+            icon: Icons.camera_alt,
+            color: Colors.purple,
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ARNavigationScreen(
                     destinations: destinations,
                   ),
                 ),

@@ -45,5 +45,12 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<!-- Permissions for AR Navigation -->
+	<key>NSCameraUsageDescription</key>
+	<string>Камера достопримечательностерді AR режимінде көрсету үшін қажет</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Сіздің орналасқан жеріңізді анықтау және AR навигация үшін қажет</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>AR навигация үшін орналасқан жерді анықтау қажет</string>
 </dict>
 </plist>
