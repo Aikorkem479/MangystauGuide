@@ -433,7 +433,6 @@ class _ARNavigationScreenState extends State<ARNavigationScreen> {
             final centerY = screenHeight / 2;
             
             // Смещение по горизонтали в зависимости от угла
-            final maxAngle = _demoMode ? 180 : 60;
             final offsetX = centerX + (arPoint.relativeAngle / maxAngle) * (screenWidth * 0.35);
             
             // Вертикальная позиция зависит от расстояния (ближе = ниже)
