@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../widgets/booking_option_card.dart';
+import '../../theme/app_theme.dart';
 
 class BookingScreen extends StatelessWidget {
   const BookingScreen({super.key});
@@ -11,33 +12,33 @@ class BookingScreen extends StatelessWidget {
         title: const Text('Брондау және төлем'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: [
           BookingOptionCard(
             title: 'Онлайн брондау',
             description: 'Қонақ үй, билет, тур брондау',
-            icon: Icons.book_online,
-            color: Colors.blue,
+            icon: Icons.book_online_rounded,
+            color: AppTheme.primaryColor,
             onTap: () {
               _showBookingDialog(context);
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           BookingOptionCard(
             title: 'Төлем жүйелері',
             description: 'Электронды төлем жүйелері',
-            icon: Icons.payment,
-            color: Colors.green,
+            icon: Icons.payment_rounded,
+            color: AppTheme.secondaryColor,
             onTap: () {
               _showPaymentMethods(context);
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           BookingOptionCard(
             title: 'Төлем түбіртегі',
             description: 'Төлем түбіртегін генерациялау',
-            icon: Icons.receipt,
-            color: Colors.orange,
+            icon: Icons.receipt_rounded,
+            color: AppTheme.accentColor,
             onTap: () {
               _showReceiptDialog(context);
             },
@@ -51,7 +52,16 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Онлайн брондау'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          'Онлайн брондау',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.3,
+          ),
+        ),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -108,7 +118,16 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Төлем жүйелері'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          'Төлем жүйелері',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.3,
+          ),
+        ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -152,7 +171,16 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('$method арқылы төлем'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: Text(
+          '$method арқылы төлем',
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.3,
+          ),
+        ),
         content: const Text('Төлем сәтті аяқталды'),
         actions: [
           ElevatedButton(
@@ -168,7 +196,16 @@ class BookingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Төлем түбіртегі'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          'Төлем түбіртегі',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.3,
+          ),
+        ),
         content: const SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

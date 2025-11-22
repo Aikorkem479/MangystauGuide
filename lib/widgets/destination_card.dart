@@ -27,11 +27,13 @@ class DestinationCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
               color: Colors.white,
+              border: Border.all(color: AppTheme.borderColor, width: 1),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
+                  color: Colors.black.withOpacity(0.06),
+                  blurRadius: 20,
+                  offset: const Offset(0, 8),
+                  spreadRadius: 0,
                 ),
               ],
             ),
@@ -112,8 +114,9 @@ class DestinationCard extends StatelessWidget {
                           destination.name,
                           style: const TextStyle(
                             fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black87,
+                            fontWeight: FontWeight.w700,
+                            color: AppTheme.textColor,
+                            letterSpacing: -0.5,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -123,8 +126,8 @@ class DestinationCard extends StatelessWidget {
                           destination.description,
                           style: TextStyle(
                             fontSize: 14,
-                            color: Colors.grey[700],
-                            height: 1.4,
+                            color: AppTheme.textSecondary,
+                            height: 1.5,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -133,17 +136,18 @@ class DestinationCard extends StatelessWidget {
                         Row(
                           children: [
                             Icon(
-                              Icons.location_on,
+                              Icons.location_on_rounded,
                               size: 16,
-                              color: Colors.grey[600],
+                              color: AppTheme.textSecondary,
                             ),
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
                                 'Маңғыстау облысы',
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey[600],
+                                  fontSize: 13,
+                                  color: AppTheme.textSecondary,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),

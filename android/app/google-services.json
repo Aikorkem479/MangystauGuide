@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "71949620557",
-    "project_id": "turizmappzerde",
-    "storage_bucket": "turizmappzerde.firebasestorage.app"
+    "project_number": "844998008978",
+    "project_id": "mangustau-tur",
+    "storage_bucket": "mangustau-tur.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:71949620557:android:d837d669900b30c50ed304",
+        "mobilesdk_app_id": "1:844998008978:android:283fa1238cc260ac5ec64b",
         "android_client_info": {
           "package_name": "com.example.turizm"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCTI7ZcezOcjQy5N0ofqj5q_FeJoSMxabo"
+          "current_key": "AIzaSyAXasIU5tDcKhPCUD19k3BbRZtK3vbDQNk"
         }
       ],
       "services": {

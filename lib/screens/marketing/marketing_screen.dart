@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../widgets/marketing_card.dart';
+import '../../theme/app_theme.dart';
 
 class MarketingScreen extends StatelessWidget {
   const MarketingScreen({super.key});
@@ -11,41 +12,43 @@ class MarketingScreen extends StatelessWidget {
         title: const Text('Маркетинг және жарнама'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: [
           const Text(
             'Туроператорлар мен қонақ үйлерге',
             style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: AppTheme.textColor,
+              letterSpacing: -0.5,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 24),
           MarketingCard(
             title: 'Реклама орналастыру',
             description: 'Сіздің қызметтеріңізді рекламалау',
-            icon: Icons.campaign,
-            color: Colors.blue,
+            icon: Icons.campaign_rounded,
+            color: AppTheme.primaryColor,
             onTap: () {
               _showAdvertisingDialog(context);
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           MarketingCard(
             title: 'Арнайы ұсыныстар',
             description: 'Арнайы ұсыныстар мен жеңілдіктер',
-            icon: Icons.local_offer,
-            color: Colors.orange,
+            icon: Icons.local_offer_rounded,
+            color: AppTheme.accentColor,
             onTap: () {
               _showSpecialOffers(context);
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           MarketingCard(
             title: 'Статистика және аналитика',
             description: 'Сіздің бизнес статистикасы',
-            icon: Icons.analytics,
-            color: Colors.green,
+            icon: Icons.analytics_rounded,
+            color: AppTheme.secondaryColor,
             onTap: () {
               _showAnalytics(context);
             },
@@ -59,7 +62,16 @@ class MarketingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Реклама орналастыру'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          'Реклама орналастыру',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.3,
+          ),
+        ),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -100,7 +112,16 @@ class MarketingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Арнайы ұсыныстар'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          'Арнайы ұсыныстар',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.3,
+          ),
+        ),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -148,7 +169,16 @@ class MarketingScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Статистика және аналитика'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        title: const Text(
+          'Статистика және аналитика',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.3,
+          ),
+        ),
         content: const SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,

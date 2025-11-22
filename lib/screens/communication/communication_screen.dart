@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../widgets/communication_option_card.dart';
+import '../../theme/app_theme.dart';
 import 'chat_screen.dart';
 import 'help_desk_screen.dart';
 
@@ -13,13 +14,13 @@ class CommunicationScreen extends StatelessWidget {
         title: const Text('Коммуникация және қолдау'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(20),
         children: [
           CommunicationOptionCard(
             title: 'Онлайн-чат',
             description: 'Онлайн-чат пен хабарламалар',
-            icon: Icons.chat_bubble_outline,
-            color: Colors.blue,
+            icon: Icons.chat_bubble_outline_rounded,
+            color: AppTheme.primaryColor,
             onTap: () {
               Navigator.push(
                 context,
@@ -29,12 +30,12 @@ class CommunicationScreen extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           CommunicationOptionCard(
             title: 'Қолдау қызметі',
             description: 'Help Desk - қолдау қызметі',
-            icon: Icons.support_agent,
-            color: Colors.green,
+            icon: Icons.support_agent_rounded,
+            color: AppTheme.secondaryColor,
             onTap: () {
               Navigator.push(
                 context,
@@ -44,12 +45,12 @@ class CommunicationScreen extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 20),
           CommunicationOptionCard(
             title: 'Пікір алмасу',
             description: 'Туристер арасындағы пікір алмасу',
-            icon: Icons.forum,
-            color: Colors.orange,
+            icon: Icons.forum_rounded,
+            color: AppTheme.accentColor,
             onTap: () {
               _showForumDialog(context);
             },

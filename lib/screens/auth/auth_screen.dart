@@ -76,25 +76,44 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppTheme.borderColor, width: 1),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 20,
-                        offset: const Offset(0, 10),
+                        color: Colors.black.withOpacity(0.06),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                        spreadRadius: 0,
                       ),
                     ],
                   ),
                   child: Column(
                     children: [
-                      TabBar(
-                        controller: _tabController,
-                        indicatorColor: AppTheme.primaryColor,
-                        labelColor: AppTheme.primaryColor,
-                        unselectedLabelColor: Colors.grey,
-                        tabs: const [
-                          Tab(text: 'Кіру'),
-                          Tab(text: 'Тіркелу'),
-                        ],
+                      Container(
+                        decoration: BoxDecoration(
+                          border: Border(
+                            bottom: BorderSide(color: AppTheme.borderColor, width: 1),
+                          ),
+                        ),
+                        child: TabBar(
+                          controller: _tabController,
+                          indicatorColor: AppTheme.primaryColor,
+                          indicatorWeight: 3,
+                          labelColor: AppTheme.primaryColor,
+                          unselectedLabelColor: AppTheme.textSecondary,
+                          labelStyle: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.3,
+                          ),
+                          unselectedLabelStyle: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          tabs: const [
+                            Tab(text: 'Кіру'),
+                            Tab(text: 'Тіркелу'),
+                          ],
+                        ),
                       ),
                       Expanded(
                         child: TabBarView(
@@ -124,12 +143,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         children: [
           TextField(
             controller: _loginEmailController,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Email',
-              prefixIcon: const Icon(Icons.email),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              prefixIcon: Icon(Icons.email_rounded),
             ),
             keyboardType: TextInputType.emailAddress,
             enabled: !_isLoading,
@@ -137,12 +153,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           const SizedBox(height: 20),
           TextField(
             controller: _loginPasswordController,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Құпия сөз',
-              prefixIcon: const Icon(Icons.lock),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              prefixIcon: Icon(Icons.lock_rounded),
             ),
             obscureText: true,
             enabled: !_isLoading,
@@ -158,12 +171,21 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                       height: 20,
                       child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                     )
-                  : const Icon(Icons.login),
-              label: Text(_isLoading ? 'Күте тұрыңыз...' : 'Кіру'),
+                  : const Icon(Icons.login_rounded),
+              label: Text(
+                _isLoading ? 'Күте тұрыңыз...' : 'Кіру',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primaryColor,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 disabledBackgroundColor: Colors.grey,
               ),
             ),
@@ -181,36 +203,27 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
         children: [
           TextField(
             controller: _registerFirstNameController,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Аты',
-              prefixIcon: const Icon(Icons.person),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              prefixIcon: Icon(Icons.person_rounded),
             ),
             enabled: !_isLoading,
           ),
           const SizedBox(height: 20),
           TextField(
             controller: _registerLastNameController,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Тегі',
-              prefixIcon: const Icon(Icons.person_outline),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              prefixIcon: Icon(Icons.person_outline_rounded),
             ),
             enabled: !_isLoading,
           ),
           const SizedBox(height: 20),
           TextField(
             controller: _registerEmailController,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Email',
-              prefixIcon: const Icon(Icons.email),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              prefixIcon: Icon(Icons.email_rounded),
             ),
             keyboardType: TextInputType.emailAddress,
             enabled: !_isLoading,
@@ -218,12 +231,9 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
           const SizedBox(height: 20),
           TextField(
             controller: _registerPasswordController,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Құпия сөз',
-              prefixIcon: const Icon(Icons.lock),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
+              prefixIcon: Icon(Icons.lock_rounded),
             ),
             obscureText: true,
             enabled: !_isLoading,
@@ -239,12 +249,21 @@ class _AuthScreenState extends State<AuthScreen> with SingleTickerProviderStateM
                       height: 20,
                       child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                     )
-                  : const Icon(Icons.person_add),
-              label: Text(_isLoading ? 'Күте тұрыңыз...' : 'Тіркелу'),
+                  : const Icon(Icons.person_add_rounded),
+              label: Text(
+                _isLoading ? 'Күте тұрыңыз...' : 'Тіркелу',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primaryColor,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 16),
+                padding: const EdgeInsets.symmetric(vertical: 18),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 disabledBackgroundColor: Colors.grey,
               ),
             ),

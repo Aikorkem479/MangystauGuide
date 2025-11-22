@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../widgets/info_item_card.dart';
+import '../../theme/app_theme.dart';
 import 'destinations_screen.dart';
 import 'reviews_screen.dart';
 
@@ -18,8 +19,8 @@ class InformationScreen extends StatelessWidget {
           InfoItemCard(
             title: 'Туристік бағыттар мен нысандар',
             description: 'Туристік бағыттар, нысандар туралы мәлімет',
-            icon: Icons.place,
-            color: Colors.blue,
+            icon: Icons.place_rounded,
+            color: AppTheme.primaryColor,
             onTap: () {
               Navigator.push(
                 context,
@@ -33,8 +34,8 @@ class InformationScreen extends StatelessWidget {
           InfoItemCard(
             title: 'Климат, виза және көлік',
             description: 'Климат, визалық режим, көлік кестесі',
-            icon: Icons.wb_sunny,
-            color: Colors.orange,
+            icon: Icons.wb_sunny_rounded,
+            color: AppTheme.accentColor,
             onTap: () {
               _showClimateInfo(context);
             },
@@ -43,7 +44,7 @@ class InformationScreen extends StatelessWidget {
           InfoItemCard(
             title: 'Пікірлер мен рейтингтер',
             description: 'Пайдаланушылар пікірлері мен рейтингтер',
-            icon: Icons.star,
+            icon: Icons.star_rounded,
             color: Colors.amber,
             onTap: () {
               Navigator.push(

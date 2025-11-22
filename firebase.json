@@ -1,17 +1,1 @@
-{
-  "firestore": {
-    "rules": "firestore.rules",
-    "indexes": "firestore.indexes.json"
-  },
-  "flutter": {
-    "platforms": {
-      "android": {
-        "default": {
-          "projectId": "turizmappzerde",
-          "appId": "1:71949620557:android:d837d669900b30c50ed304",
-          "fileOutput": "android/app/google-services.json"
-        }
-      }
-    }
-  }
-}
+{"firestore":{"rules":"firestore.rules","indexes":"firestore.indexes.json"},"flutter":{"platforms":{"android":{"default":{"projectId":"mangustau-tur","appId":"1:844998008978:android:283fa1238cc260ac5ec64b","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"mangustau-tur","configurations":{"android":"1:844998008978:android:283fa1238cc260ac5ec64b","ios":"1:844998008978:ios:5b40ad5cba975d045ec64b","macos":"1:844998008978:ios:5b40ad5cba975d045ec64b","web":"1:844998008978:web:003895187292a6525ec64b","windows":"1:844998008978:web:6e1f4a4272899a745ec64b"}}}}}}

@@ -81,12 +81,14 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                 child: Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppTheme.borderColor, width: 1),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
+                        color: Colors.black.withOpacity(0.04),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
+                        spreadRadius: 0,
                       ),
                     ],
                   ),
@@ -94,17 +96,17 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                     controller: _searchController,
                     decoration: InputDecoration(
                       hintText: 'Іздеу...',
-                      prefixIcon: const Icon(Icons.search, color: AppTheme.textSecondary),
+                      prefixIcon: const Icon(Icons.search_rounded, color: AppTheme.textSecondary),
                       suffixIcon: _searchController.text.isNotEmpty
                           ? IconButton(
-                              icon: const Icon(Icons.clear, color: AppTheme.textSecondary),
+                              icon: const Icon(Icons.clear_rounded, color: AppTheme.textSecondary),
                               onPressed: () {
                                 _searchController.clear();
                               },
                             )
                           : null,
                       border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
                     ),
                   ),
                 ),
@@ -116,16 +118,17 @@ class _DestinationsScreenState extends State<DestinationsScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              Icons.search_off,
+                              Icons.search_off_rounded,
                               size: 64,
-                              color: Colors.grey[400],
+                              color: AppTheme.textSecondary.withOpacity(0.5),
                             ),
                             const SizedBox(height: 16),
                             Text(
                               'Ештеңе табылмады',
                               style: TextStyle(
                                 fontSize: 18,
-                                color: Colors.white.withOpacity(0.7),
+                                color: AppTheme.textSecondary,
+                                fontWeight: FontWeight.w600,
                               ),
                             ),
                           ],

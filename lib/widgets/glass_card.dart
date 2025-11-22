@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 class GlassCard extends StatelessWidget {
   final Widget child;
@@ -7,6 +8,7 @@ class GlassCard extends StatelessWidget {
   final double? width;
   final double? height;
   final VoidCallback? onTap;
+  final Color? backgroundColor;
 
   const GlassCard({
     super.key,
@@ -16,6 +18,7 @@ class GlassCard extends StatelessWidget {
     this.width,
     this.height,
     this.onTap,
+    this.backgroundColor,
   });
 
   @override
@@ -26,19 +29,24 @@ class GlassCard extends StatelessWidget {
       margin: margin,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        color: Colors.white,
+        color: backgroundColor ?? Colors.white,
+        border: Border.all(
+          color: AppTheme.borderColor,
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
+            spreadRadius: 0,
           ),
         ],
       ),
       child: Container(
-        padding: padding ?? const EdgeInsets.all(20),
+        padding: padding ?? const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(24),
         ),
         child: child,
@@ -46,10 +54,13 @@ class GlassCard extends StatelessWidget {
     );
 
     if (onTap != null) {
-      return InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
-        child: content,
+      return Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(24),
+          child: content,
+        ),
       );
     }
 

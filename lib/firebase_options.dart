@@ -41,46 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'YOUR_WEB_API_KEY',
-    appId: 'YOUR_WEB_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyBvAH7mMUjpkLfZjy9SzH0YLtJz1Ib3vNQ',
+    appId: '1:844998008978:web:003895187292a6525ec64b',
+    messagingSenderId: '844998008978',
+    projectId: 'mangustau-tur',
+    authDomain: 'mangustau-tur.firebaseapp.com',
+    storageBucket: 'mangustau-tur.firebasestorage.app',
+    measurementId: 'G-WRJ8TMCHXE',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCTI7ZcezOcjQy5N0ofqj5q_FeJoSMxabo',
-    appId: '1:71949620557:android:d837d669900b30c50ed304',
-    messagingSenderId: '71949620557',
-    projectId: 'turizmappzerde',
-    storageBucket: 'turizmappzerde.firebasestorage.app',
+    apiKey: 'AIzaSyAXasIU5tDcKhPCUD19k3BbRZtK3vbDQNk',
+    appId: '1:844998008978:android:283fa1238cc260ac5ec64b',
+    messagingSenderId: '844998008978',
+    projectId: 'mangustau-tur',
+    storageBucket: 'mangustau-tur.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'YOUR_IOS_API_KEY',
-    appId: 'YOUR_IOS_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyByjhNxnN40iIF03oPFfun5HAtLEe4vu88',
+    appId: '1:844998008978:ios:5b40ad5cba975d045ec64b',
+    messagingSenderId: '844998008978',
+    projectId: 'mangustau-tur',
+    storageBucket: 'mangustau-tur.firebasestorage.app',
     iosBundleId: 'com.example.turizm',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'YOUR_MACOS_API_KEY',
-    appId: 'YOUR_MACOS_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyByjhNxnN40iIF03oPFfun5HAtLEe4vu88',
+    appId: '1:844998008978:ios:5b40ad5cba975d045ec64b',
+    messagingSenderId: '844998008978',
+    projectId: 'mangustau-tur',
+    storageBucket: 'mangustau-tur.firebasestorage.app',
     iosBundleId: 'com.example.turizm',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'YOUR_WINDOWS_API_KEY',
-    appId: 'YOUR_WINDOWS_APP_ID',
-    messagingSenderId: 'YOUR_MESSAGING_SENDER_ID',
-    projectId: 'YOUR_PROJECT_ID',
-    storageBucket: 'YOUR_PROJECT_ID.appspot.com',
+    apiKey: 'AIzaSyBvAH7mMUjpkLfZjy9SzH0YLtJz1Ib3vNQ',
+    appId: '1:844998008978:web:6e1f4a4272899a745ec64b',
+    messagingSenderId: '844998008978',
+    projectId: 'mangustau-tur',
+    authDomain: 'mangustau-tur.firebaseapp.com',
+    storageBucket: 'mangustau-tur.firebasestorage.app',
+    measurementId: 'G-GNRKRG567J',
   );
-}
 
+}
